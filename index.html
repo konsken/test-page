@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coming Soon — Playzzle</title>
+</head>
+<body style="margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a 0%,#0b1220 40%,#04263a 100%);color:#ffffff;">
+  <main style="width:100%;max-width:980px;margin:24px;padding:36px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));text-align:center">
+    <div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:18px">
+      <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 18px rgba(12,18,30,0.6);">
+        <span style="font-size:20px;letter-spacing:1px">PZ</span>
+      </div>
+      <div style="text-align:left">
+        <h1 style="margin:0;font-size:20px;letter-spacing:0.6px">Playzzle</h1>
+        <p style="margin:0;font-size:12px;opacity:0.8">Your creative playground — coming soon</p>
+      </div>
+    </div>
+
+    <h2 style="margin:8px 0 4px;font-size:36px;line-height:1.05">We&rsquo;re launching soon</h2>
+    <p style="margin:0 auto 18px;max-width:720px;opacity:0.9">Thanks for checking in — we’re polishing things up. Enter your email and we’ll notify you the moment we go live.</p>
+
+    <form id="subscribeForm" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center">
+      <input id="email" type="email" required placeholder="you@example.com" style="min-width:240px;flex:1 1 320px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);color:inherit;font-size:14px;outline:none" />
+      <button type="submit" style="padding:12px 18px;border-radius:10px;border:none;background:linear-gradient(90deg,#06b6d4,#7c3aed);color:#021025;font-weight:600;cursor:pointer;min-width:120px">Notify Me</button>
+    </form>
+
+    <p id="msg" style="margin-top:12px;font-size:13px;opacity:0.85;min-height:20px"></p>
+
+    <hr style="margin:26px auto 18px;max-width:560px;border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)" />
+
+    <div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px;opacity:0.9">
+      <div>Estimated launch: <strong style="display:inline-block;margin-left:6px">Q4 2025</strong></div>
+      <div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.06)"></div>
+      <div>Follow us:</div>
+      <a href="#" style="text-decoration:none;color:inherit;opacity:0.95;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);">Twitter</a>
+      <a href="#" style="text-decoration:none;color:inherit;opacity:0.95;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);">Instagram</a>
+      <a href="#" style="text-decoration:none;color:inherit;opacity:0.95;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);">LinkedIn</a>
+    </div>
+
+    <p style="margin-top:20px;font-size:12px;opacity:0.65">&copy; <span id="year"></span> Playzzle — All rights reserved</p>
+  </main>
+
+  <script>
+    // simple client-side demo subscribe (no backend)
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('subscribeForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var msg = document.getElementById('msg');
+      if(!email){ msg.textContent = 'Please enter a valid email.'; return; }
+      // simulate success
+      msg.style.color = 'lightgreen';
+      msg.textContent = 'Thanks — we saved your email (demo).';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
